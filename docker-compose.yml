@@ -10,6 +10,16 @@ volumes:
   redpandadata:
   miniodata:
 
+secrets:
+  db_password:
+    file: .secrets/db_password
+  swagger_password:
+    file: .secrets/swagger_password
+  auth_secret:
+    file: .secrets/auth_secret
+  minio_secret_key:
+    file: .secrets/minio_secret_key
+
 services:
   chatappdb:
     container_name: chatappdb
@@ -141,8 +151,19 @@ services:
       MINIO_BUCKET: ${MINIO_BUCKET:-chatapp-media}
       MINIO_USE_SSL: "false"
       MINIO_PUBLIC_URL: ${MINIO_PUBLIC_URL:-http://localhost:9000/chatapp-media}
+      # Docker secret file paths — when set, config.go reads the secret from
+      # /run/secrets/<name> instead of the plaintext env var.
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      SWAGGER_PASSWORD_FILE: /run/secrets/swagger_password
+      AUTH_SECRET_FILE: /run/secrets/auth_secret
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
     env_file:
       - .env
+    secrets:
+      - db_password
+      - swagger_password
+      - auth_secret
+      - minio_secret_key
     depends_on:
       chatappdb:
         condition: service_healthy

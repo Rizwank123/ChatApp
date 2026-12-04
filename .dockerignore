@@ -1,0 +1,65 @@
+# --- Git ---
+.git/
+.gitignore
+
+# --- OS metadata ---
+.DS_Store
+Thumbs.db
+.localized
+
+# --- Environment & secrets (injected at runtime, never baked into image) ---
+.env
+.env.*
+test.env
+*.env
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+.certs/
+certs/
+
+# --- Build artifacts ---
+bin/
+__debug_bin*
+*.exe
+.server
+
+# --- Go module / build cache ---
+.gocache/
+.gomodcache/
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Documentation / config not needed at runtime ---
+*.md
+nginx.config
+config/nginx.conf
+config/CaddyFile
+
+# --- Compose / Make / scripts (build-context only, not needed in image) ---
+docker-compose.yml
+docker-compose.*.yml
+Makefile
+script/
+
+# --- Frontend (separate Node/React application) ---
+vibely-app/
+vibely-app.zip
+package.json
+package-lock.json
+
+# --- Root-level local-dev certs ---
+local.api.chatapp.co-key.pem
+local.api.chatapp.co.pem
+
+# --- Go test artifacts ---
+*.test
+coverage.out
+coverage.txt
