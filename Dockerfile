@@ -41,6 +41,7 @@ FROM golang:1.26-alpine AS builder
 
 # CA certificates are required by Go for outbound TLS (MinIO, Swagger, DB SSL).
 # git is required to fetch some Go modules.
+# tzdata provides timezone data for correct log timestamps.
 RUN apk add --no-cache ca-certificates git tzdata
 
 WORKDIR /app
@@ -80,7 +81,6 @@ USER 65534:65534
 # Go module cache (writable by the non-root user).
 ENV GOCACHE=/gocache
 ENV GOMODCACHE=/gomodcache
-ENV HOME=/tmp
 
 # SSL certificates for outbound TLS connections.
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
