@@ -81,6 +81,7 @@ USER 65534:65534
 # Go module cache (writable by the non-root user).
 ENV GOCACHE=/gocache
 ENV GOMODCACHE=/gomodcache
+ENV HOME=/tmp
 
 # SSL certificates for outbound TLS connections.
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/

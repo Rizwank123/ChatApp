@@ -120,8 +120,11 @@ func NewFromEnvironmentVariable(opt Options) (cfg ChatApiConfig, err error) {
 
 	if opt.ConfigFile != "" {
 		v.SetConfigFile(opt.ConfigFile)
-		if readErr := v.ReadInConfig(); readErr != nil {
-			if _, ok := readErr.(viper.ConfigFileNotFoundError); !ok {
+		// Only attempt to read the file if it exists. Production containers
+		// typically pass configuration via environment variables instead
+		// (docker --env-file / -e), so a missing .env is not an error.
+		if _, statErr := os.Stat(opt.ConfigFile); statErr == nil {
+			if readErr := v.ReadInConfig(); readErr != nil {
 				return cfg, fmt.Errorf("failed to read config file: %w", readErr)
 			}
 		}
